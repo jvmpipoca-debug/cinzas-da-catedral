@@ -197,9 +197,13 @@ func _physics_process(delta: float) -> void:
 			var dist_combate := maxf(alcance_ataque * 0.88, raio_presenca() + 82.0)
 			if tipo == "bruxa":
 				dist_combate = 470.0  # conjuradora mantem distancia
+			# chefe fases 2/3: o orbe exige |dx| > 420 em _executar_ataque,
+			# logo o gatilho precisa alcancar alem do alcance corpo a corpo
+			# (320); sem isto, a distancia ele so perseguia e nunca conjurava
+			var alcance_gatilho := 760.0 if eh_chefe and fase >= 2 else alcance_ataque
 			if dist > alcance_visao * 1.7:
 				estado = "patrulha"
-			elif dist <= alcance_ataque and dy < 300.0 and cooldown_ataque <= 0.0 and _vaga_de_ataque():
+			elif dist <= alcance_gatilho and dy < 300.0 and cooldown_ataque <= 0.0 and _vaga_de_ataque():
 				estado = "prepara"; timer = 0.42 if not eh_chefe else 0.34
 			elif dist < dist_combate - 46.0 and dy < 300.0:
 				# perto demais (ou sem vaga na fila): recua/espera espacado
@@ -320,7 +324,7 @@ func receber_dano(dano_recebido: int, de_x: float) -> void:
 			nova_fase = 3
 		elif vida <= vida_max / 2:
 			nova_fase = 2
-		if nova_fase != fase and estado != "transicao":
+		if vida > 0 and nova_fase != fase and estado != "transicao":  # golpe fatal nao anuncia fase nova
 			_fase_pendente = nova_fase
 			estado = "transicao"
 			timer = 1.6
