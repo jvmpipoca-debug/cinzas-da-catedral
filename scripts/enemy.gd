@@ -30,6 +30,7 @@ var _flash_ativo := false
 var _tele := 0.0  # telegrafia suavizada (entra e sai sem salto)
 var _fase_pendente := 0
 var _passo := 0.0  # fase do ciclo de locomocao
+var _poise_acumulado := 0  # chefe: golpes acumulam ate quebrar a postura
 var _tex_cache := {}
 var barra_fundo: ColorRect
 var barra: ColorRect
@@ -272,6 +273,11 @@ func _physics_process(delta: float) -> void:
 		barra.visible = vida < vida_max
 
 func _executar_ataque(jogador: Node2D, dx: float, dy: float) -> void:
+	if eh_chefe and fase >= 2 and absf(dx) > 420.0:
+		# ataque variado a distancia nas fases 2/3: orbe sombrio telegrafado
+		get_parent().lancar_orbe(global_position + Vector2(facing * 90.0, -330.0), facing, dano)
+		get_parent().tocar_sfx("magia", -5.0)
+		return
 	if tipo == "bruxa":
 		get_parent().lancar_orbe(global_position + Vector2(facing * 70.0, -250.0), facing, dano)
 		get_parent().tocar_sfx("magia", -6.0)
@@ -294,7 +300,13 @@ func receber_dano(dano_recebido: int, de_x: float) -> void:
 		estado = "dano"; timer = 0.26
 		poise_timer = 0.95  # sem stunlock: entre interrupcoes ele age
 	elif eh_chefe:
-		pass  # chefe tem poise total: golpe nao interrompe o padrao
+		# reacao controlada: acumula golpes; ao quebrar a postura, interrompe
+		# o ataque e entra em recuperacao breve (ameaca preservada)
+		_poise_acumulado += dano_recebido
+		if _poise_acumulado >= 90 and estado != "dano":
+			_poise_acumulado = 0
+			estado = "dano"; timer = 0.55
+			cooldown_ataque = 0.6
 	_flash = 0.0
 	_flash_ativo = true  # envelope suave em _physics_process
 	velocity.x = signf(global_position.x - de_x) * (120.0 if eh_chefe else 330.0)

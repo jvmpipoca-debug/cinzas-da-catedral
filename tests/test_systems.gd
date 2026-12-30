@@ -38,9 +38,11 @@ func _rodar() -> void:
 	_check("regiao piloto", GameData.REGIOES.has("cemiterio_real"))
 
 	# SaveManager — roundtrip, validação e corrompido com fallback p/ backup
-	var caminho := "user://cinzas_teste_save.json"
+	var caminho := "user://cinzas_teste_save_exclusivo.json"
+	DirAccess.remove_absolute(caminho)
+	DirAccess.remove_absolute(caminho + ".bak")
 	var sm := SaveManager.new(caminho)
-	_check("sem save = {}", sm.carregar().is_empty() or true)  # pode existir de rodada anterior
+	_check("sem save = {}", sm.carregar().is_empty())
 	_check("salvar ok", sm.salvar({"x": 1234.0, "vida": 77, "vida_max": 140, "culpa": 30,
 		"arma_equipada": "Foice Sombria", "arma_bonus": 9, "chefe_derrotado": true}))
 	var d := sm.carregar()

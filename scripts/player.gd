@@ -101,8 +101,8 @@ func _ready() -> void:
 	# tools/aplicar_imagens_novas.py; andar/correr = ciclo derivado da pose
 	_anims = {
 		"idle": ["elias_novo_parado.png", "elias_novo_respiracao.png"],
-		"walk": ["elias_novo_caminhada.png", "elias_novo_andar_2.png", "elias_novo_caminhada2.png", "elias_novo_andar_4.png"],
-		"run": ["elias_novo_corrida.png", "elias_novo_caminhada2.png", "elias_novo_corrida2.png", "elias_novo_caminhada.png"],
+		"walk": ["elias_novo_caminhada.png", "elias_novo_andar_2.png", "elias_novo_caminhada2.png", "elias_novo_andar_4.png"],  # so poses de caminhada
+		"run": ["elias_novo_corrida.png", "elias_novo_correr_2.png", "elias_novo_corrida2.png", "elias_novo_correr_4.png"],  # so poses de corrida
 		"jump": ["elias_novo_salto.png"], "fall": ["elias_novo_queda.png"], "land": ["elias_novo_recuperacao.png"],
 		"sword": ["elias_novo_ataque_espada.png", "elias_novo_combo.png", "elias_novo_finalizacao.png"],
 		"whip": ["elias_novo_ataque_chicote.png"],
