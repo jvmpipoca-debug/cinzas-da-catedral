@@ -1,0 +1,31 @@
+name: Verificar CINZAS DA CATEDRAL
+
+on:
+  push:
+    branches:
+      - trabalho-seguro
+  pull_request:
+    branches:
+      - trabalho-seguro
+  workflow_dispatch:
+
+jobs:
+  testes:
+    name: Testes do jogo (Godot 4.8)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o projeto
+        uses: actions/checkout@v4
+
+      - name: Preparar Godot 4.8
+        uses: chickensoft-games/setup-godot@v1
+        with:
+          version: 4.8.0
+          use-dotnet: false
+          include-templates: false
+
+      - name: Importar recursos do jogo
+        run: godot --headless --editor --path . --quit
+
+      - name: Executar testes dos sistemas
+        run: godot --headless --path . --script res://tests/test_systems.gd
