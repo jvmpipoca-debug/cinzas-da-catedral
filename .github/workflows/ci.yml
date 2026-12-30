@@ -1,0 +1,20 @@
+# CI (Master 08) — configurado no repositório; NÃO executado remotamente
+# nesta etapa (sem credenciais/repositório remoto). Rodar localmente:
+#   python3 tools/auditoria.py
+#   godot --headless --path . --script res://tests/test_systems.gd
+name: ci
+on: [push, pull_request]
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Auditoria estatica (referencias/duplicados)
+        run: python3 tools/auditoria.py
+      - name: Testes de sistemas (Godot headless)
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.8.0
+          use-dotnet: false
+      - run: godot --headless --path . --import
+      - run: godot --headless --path . --script res://tests/test_systems.gd

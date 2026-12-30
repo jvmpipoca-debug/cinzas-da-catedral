@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://cinzas_demo_cemiterio"]
+
+[ext_resource type="Script" path="res://scripts/cena_demo_cemiterio.gd" id="1"]
+
+[node name="CenaDemoCemiterio" type="Node2D"]
+script = ExtResource("1")

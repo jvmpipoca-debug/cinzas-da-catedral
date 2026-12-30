@@ -1,0 +1,1 @@
+Reservado p/ organizacao (codigo/cenas atuais em scripts/ e cenas/ p/ nao quebrar referencias). Ver DOCUMENTACAO_TECNICA.md.
