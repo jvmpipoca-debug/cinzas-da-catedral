@@ -98,11 +98,11 @@ func _ready() -> void:
 	add_child(luz)
 	# quadros recortados da prancha autorizada (img02) — ver assets/ARTES_AUTORIZADAS.md
 	# quadros das imagens novas do Weverton (img6, 30/12/2026) separados em
-	# tools/aplicar_imagens_novas.py; andar/correr = ciclo derivado da pose
+	# tools/aplicar_imagens_novas.py; caminhada e corrida usam somente suas poses próprias.
 	_anims = {
 		"idle": ["elias_novo_parado.png", "elias_novo_respiracao.png"],
 		"walk": ["elias_novo_caminhada.png", "elias_novo_andar_2.png", "elias_novo_caminhada2.png", "elias_novo_andar_4.png"],
-		"run": ["elias_novo_corrida.png", "elias_novo_caminhada2.png", "elias_novo_corrida2.png", "elias_novo_caminhada.png"],
+		"run": ["elias_novo_corrida.png", "elias_novo_corrida2.png"],
 		"jump": ["elias_novo_salto.png"], "fall": ["elias_novo_queda.png"], "land": ["elias_novo_recuperacao.png"],
 		"sword": ["elias_novo_ataque_espada.png", "elias_novo_combo.png", "elias_novo_finalizacao.png"],
 		"whip": ["elias_novo_ataque_chicote.png"],
