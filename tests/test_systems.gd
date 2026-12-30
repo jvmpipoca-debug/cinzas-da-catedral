@@ -38,9 +38,10 @@ func _rodar() -> void:
 	_check("regiao piloto", GameData.REGIOES.has("cemiterio_real"))
 
 	# SaveManager — roundtrip, validação e corrompido com fallback p/ backup
-	var caminho := "user://cinzas_teste_save.json"
+	# Caminho exclusivo por execução: nunca lê, sobrescreve ou remove o save real.
+	var caminho := "user://cinzas_teste_%d.json" % Time.get_ticks_usec()
 	var sm := SaveManager.new(caminho)
-	_check("sem save = {}", sm.carregar().is_empty() or true)  # pode existir de rodada anterior
+	_check("comeca sem save", sm.carregar().is_empty())
 	_check("salvar ok", sm.salvar({"x": 1234.0, "vida": 77, "vida_max": 140, "culpa": 30,
 		"arma_equipada": "Foice Sombria", "arma_bonus": 9, "chefe_derrotado": true}))
 	var d := sm.carregar()
@@ -60,6 +61,8 @@ func _rodar() -> void:
 	_check("validacao tipo errado", typeof(SaveManager.validar("nada")) == TYPE_DICTIONARY)
 	DirAccess.remove_absolute(caminho)
 	DirAccess.remove_absolute(caminho + ".bak")
+	DirAccess.remove_absolute(caminho + ".tmp")
+	_check("temporarios removidos", not FileAccess.file_exists(caminho) and not FileAccess.file_exists(caminho + ".bak") and not FileAccess.file_exists(caminho + ".tmp"))
 
 	# Separacao suave (mobilidade): distancia minima e empurrao
 	_check("separacao dist jogador-inimigo", Separacao.distancia_minima(80.0, 92.0) == 172.0)
