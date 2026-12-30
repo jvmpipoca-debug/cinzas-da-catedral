@@ -1,0 +1,31 @@
+PROJETO: CINZAS DA CATEDRAL — CONTINUAR EXATAMENTE DE ONDE O T800 PAROU
+
+REPOSITÓRIO: https://github.com/jvmpipoca-debug/cinzas-da-catedral
+RAMIFICAÇÃO OBRIGATÓRIA: trabalho-seguro (NUNCA alterar a master; não apagar/desfazer alterações existentes, suas ou do T800).
+Último commit conhecido: merge 62fd232 (auditoria-correcao-completa integrada à trabalho-seguro, preservando seus commits d87b87f/175ee1f/a0aa011/7d9dff4).
+GitHub Actions "Verificar CINZAS DA CATEDRAL": verde no push do merge (run 52692868804).
+
+ESTADO ATUAL (piloto Cemitério Real, Godot 4.8, Android):
+- Elias novo das pranchas do Weverton: parado/respiração, caminhada (só poses de caminhada), corrida (só poses de corrida, 4 quadros), salto, queda, espada/combo/finalização, chicote (1 quadro confirmado), especial, esquiva, bloqueio, dano, recuperação, morte. Pés/base/pivôs medidos por teste de pixels (392 verificações).
+- Personagens maiores e sólidos (alpha=1), contorno/rim/sombra; fundo estilizado quieto em 4 camadas parallax; plataformas com pilares até o chão.
+- Inimigos reagem (dano/recuo/flash/impacto/morte); chefe Rei dos Sepulcros com mobilidade, avanço no ataque, quebra de postura ao acumular golpes, ataque a distância nas fases 2/3, 3 fases com transição fluida sem teletransporte, barra de vida.
+- Menu principal real (Novo/Continuar/Mapa das Fases/Sair), mapa das 8 fases (tecla M), inventário, diálogo, pausa, HUD, vitória/derrota — interface real, nunca imagem colada.
+- Testes: unitários 69/69, correção/pixels 392/392, jogável automatizado falhas=0 sem erro de script, mobilidade 166,4/180,5px.
+- Vídeo real 1920x1080 60fps (menu -> mapa -> gameplay/arena) e APK debug assinado entregues; APK NÃO testado no POCO X8 Pro do Weverton.
+
+ARQUIVOS MODIFICADOS RECENTES: scripts/player.gd, scripts/enemy.gd, scripts/main.gd, scripts/systems/pivos.gd, tests/test_systems.gd, PAINEL_AUDITORIA.md, quadros em assets/limpo/elias_novo_*.png. Painel de etapas em PAINEL_AUDITORIA.md.
+
+O QUE FALTA (nesta ordem):
+1. Quadros novos de chicote do Elias (hoje só 1 quadro confirmado da prancha) — separar/limpar de arte nova do Weverton quando houver; NÃO inventar quadros.
+2. Testar APK em aparelho real/emulador (POCO X8 Pro): instalação, touch, desempenho, tela. Não declarar compatibilidade sem testar.
+3. Julgamento visual do Weverton no vídeo real; corrigir o que ele apontar (bonecos sólidos, corrida sem deslizar, chefe com mobilidade/ataque, vilões reagindo, fundo sem realismo demais).
+4. Só expandir outras regiões após aprovação do piloto Cemitério Real.
+
+REGRAS DO PROJETO:
+- Só trabalho-seguro; nunca master; commits pequenos por etapa; push na branch.
+- Correções pequenas preservando o que funciona (combate/inventário/armas/habilidades/mapa/save/NPCs/chefes/progressão).
+- Não inventar imagens, animações, recursos ou nomes de arquivos; referência não é recurso integrado.
+- Não declarar teste aprovado sem executar; rodar unitários, correção e jogável a cada mudança.
+- Só mostrar ao Weverton imagens/vídeos REAIS do jogo rodando, nada demonstrativo/conceitual.
+- Explicação ao usuário simples, sem termo técnico; verdade independente do desconforto.
+- Identidade gótica própria; Blasphemous é referência de qualidade, nunca cópia.
