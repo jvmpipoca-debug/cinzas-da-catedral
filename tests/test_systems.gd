@@ -59,9 +59,9 @@ func _rodar() -> void:
 	_check("validacao clamp vida", int(v["vida"]) == 120)
 	_check("validacao clamp pocoes", int(v["pocoes"]) == 0)
 	_check("validacao tipo errado", typeof(SaveManager.validar("nada")) == TYPE_DICTIONARY)
-	DirAccess.remove_absolute(caminho)
-	DirAccess.remove_absolute(caminho + ".bak")
-	DirAccess.remove_absolute(caminho + ".tmp")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(caminho))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(caminho + ".bak"))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(caminho + ".tmp"))
 	_check("temporarios removidos", not FileAccess.file_exists(caminho) and not FileAccess.file_exists(caminho + ".bak") and not FileAccess.file_exists(caminho + ".tmp"))
 
 	# Separacao suave (mobilidade): distancia minima e empurrao
